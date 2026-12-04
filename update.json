@@ -1,1 +1,1 @@
-{"channel":"community-v1","id":"canh_gioi_hau_hoa_than","version":"0.25.20","from":"0.25.20","files":[]}
+{"id":"canh_gioi_hau_hoa_than","channel":"community-v1","version":"0.25.21","from":"0.25.20","files":[{"path":"README.md","size":36202,"sha256":"2a1bfc8637ff8f7f4ae881a6bee86bc68bd81d0e9ddeac5f2d2074ea012947ef"},{"path":"main.js","size":480343,"sha256":"29e0f2f0e17e80a2734ea79f1b657eb139327eba5d013843bd3f6c712130c761"},{"path":"mod.yaml","size":4044,"sha256":"4ad49c2147d408b447668daf13e747b1ad01e3260dc7bccf31a8c426df297a35"}]}
