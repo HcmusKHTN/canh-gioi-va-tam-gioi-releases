@@ -1,23 +1,23 @@
 {
   "id": "canh_gioi_hau_hoa_than",
   "channel": "community-v1",
-  "version": "0.25.67",
+  "version": "0.25.73",
   "from": "0.25.20",
   "files": [
     {
       "path": "README.md",
-      "size": 49507,
-      "sha256": "37d802a25d5c4608d751b9e95d524dd614c7f19f7a0893c5073f63a07241b5bb"
+      "size": 50463,
+      "sha256": "3ce9f601ebf7ef266bac691fca3caac740f98768f395e3371a528db912fa05ef"
     },
     {
       "path": "main.js",
-      "size": 611147,
-      "sha256": "9ce24a509ac592f6aa74a72051445d80e81e5e9b706e97b3fe3efbe7bb8aea19"
+      "size": 618687,
+      "sha256": "c6fd13bb27d9b1ea998c908dea5097b47b1ac4c434748ad5760dfc1a1e460c0a"
     },
     {
       "path": "mod.yaml",
       "size": 4046,
-      "sha256": "98a28e57cb02ca4513b11fa385ddafc51fe1ab55a4c169adc7da3dafd032e82f"
+      "sha256": "b42c95b925fe34a84ab954678d8a16665cc62aa4614dc268c80418d04fa0ac61"
     }
   ]
 }
