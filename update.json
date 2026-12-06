@@ -1,38 +1,33 @@
 {
   "id": "canh_gioi_hau_hoa_than",
   "channel": "community-v1",
-  "version": "0.26.00",
-  "from": "0.25.91",
+  "version": "0.26.01",
+  "from": "0.26.00",
   "files": [
     {
       "path": "main.js",
-      "size": 785549,
-      "sha256": "93f752a152a28b46b2ae6043bc4181603cbaf3612c3ca3d13462af69e257af42"
+      "size": 786160,
+      "sha256": "f09537add70e914434e0515508d5f11bfcb062bc44a1d1c49c343306d727838d"
     },
     {
       "path": "mod.yaml",
       "size": 4283,
-      "sha256": "e7b2cd1123d57fc907aa3710487b67d3dd812cb9bb5ecd54c426550c9cae1771"
+      "sha256": "1f3f423b494704038e7c88552d98c17fdd6c8db0f66ef4659607e3d82cb47c97"
     },
     {
       "path": "README.md",
-      "size": 63558,
-      "sha256": "d6b6b64e7743441af15b1d6392fcd9b1a3884714b4d9acac136ee9690534712c"
+      "size": 64417,
+      "sha256": "3f34d689fc3d6c03ea30c2beef3ebcd8d999c58c228b4f0b985633ffd5ce2b27"
     },
     {
-      "path": "Cảnh tiến cấp/Gap-Ho-Vuong.mp4",
-      "size": 18881685,
-      "sha256": "6cabaf85572681694303d87862e9ef4f50bfc45467b3f61a4f16bb03b0026096"
+      "path": "Cảnh tiến cấp/10-do-kiep-phi-thang-ngang.mp4",
+      "size": 4756543,
+      "sha256": "b64f62702df4090008767627bdcf2b50e6338607fdce217b932c90169ea5aaa7"
     },
     {
-      "path": "Cảnh tiến cấp/Ket-Dan-ngang.mp4",
-      "size": 8250808,
-      "sha256": "9075d259ab169e90d6abcc1fdb76dd9d03ac88c1828865cdc8ef3ed2b06c80e7"
-    },
-    {
-      "path": "Cảnh tiến cấp/Ket-Dan-doc.mp4",
-      "size": 8361810,
-      "sha256": "d51cf641298bc5b1a24ad4c0d1c9931e36916333ffe30a65dd2bb84e2e4c3fc7"
+      "path": "Cảnh tiến cấp/10-do-kiep-phi-thang-doc.mp4",
+      "size": 4707632,
+      "sha256": "f3bc315eeb57f14447c451d957247e7e36aa40933ea9e83834e6b97be71ecf2d"
     }
   ]
 }
