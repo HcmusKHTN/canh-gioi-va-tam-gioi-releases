@@ -6712,7 +6712,7 @@ dialog.vkt-ascension-paper::backdrop{background:rgba(249,238,209,.34);backdrop-f
   }
 
   const VKT_STORY_PREFIX="vkt_hoan_canh_";
-  const VKT_STORY_SKIP=new Set(["ev.cong_pha_hoang_thanh","ev.cong_pha_phu_de"]);
+  const VKT_STORY_SKIP=new Set(["ev.cong_pha_hoang_thanh","ev.cong_pha_phu_de","ev."+MOD+"_dan_khi_mien_phi"]);
   const VKT_STORY_EXIT=/^(?:bỏ chạy|rời (?:đi|khỏi|chỗ này|nơi này)|từ chối|không nhận|không tham gia|không can dự|để sau|đi tiếp|bỏ qua|lui về|quay về|rút lui|bỏ đi|chạy trốn)(?:$|[\s,.!])/iu;
   function isStoryExit(c){
     const s=String(c?.text??"").trim();
@@ -6786,6 +6786,9 @@ dialog.vkt-ascension-paper::backdrop{background:rgba(249,238,209,.34);backdrop-f
       "Ngươi rời đi khi việc chưa ngã ngũ. Cơ hội lần này không còn.";
     function convert(choices,at){
       return choices.map((c,i)=>{
+        // Joining as a menial and receiving the free manual is a single
+        // transactional choice, even inside the generic outer-sect menu.
+        if(c.effects?.some(e=>Object.hasOwn(e,MOD+"_phat_dan_khi"))||/^xin làm tạp dịch(?:\s|$)/iu.test(c.text))return c;
         if(isStoryExit(c)){
           // Keep the original exit outcome, without an added confirmation turn.
           if(unconditionalStoryGo(c)||!c.effects?.some(e=>e&&Object.keys(e).some(k=>!["time","if","unless"].includes(k)))){
@@ -6833,7 +6836,99 @@ dialog.vkt-ascension-paper::backdrop{background:rgba(249,238,209,.34);backdrop-f
     }
     return changed?{...row,choices,scenes}:null;
   }
-  function installStoriesEverywhere(tt){
+  const VKT_STORY_IMAGES={
+    siege:["quan_ai","kinh_do","thanh"],
+    wild:["hoang_da","rung","nui"],
+    people:["thon","tran","thanh"],
+    ruin:["di_tich","phe_tich","dong_phu"],
+    trade:["phuong_thi","mini.teahouse"],
+    mission:["quan_ai","tong_mon","tran"]
+  };
+  const VKT_STORY_VIEWS=new Set([...Object.values(VKT_STORY_IMAGES).flat(),"bien","ho","song","dam","hoang_mac","dao","linh_mach","bi_canh"]);
+  const VKT_STORY_ART_TAG="vkt_story_art:";
+  function sceneForStory(row){
+    const key=row.id??"",title=String(row.ten??"").toLowerCase(),where=[row.tags?.noi??[]].flat();
+    const context=[
+      [/(?:vuot_bien|dai_duong|_hai_vuc|vượt biển|hải vực)/iu,"bien"],
+      [/(?:_ho_|ven_ho|bờ hồ|ven hồ|cá chép)/iu,"ho"],
+      [/(?:_song_|ben_do|bến đò|lũ quét|sông)/iu,"song"],
+      [/(?:_rung_|son_lam|rừng)/iu,"rung"],
+      [/(?:_nui_|son_mach|vách núi)/iu,"nui"],
+      [/(?:_dam_|đầm lầy)/iu,"dam"],
+      [/(?:_hoang_mac_|sa mạc)/iu,"hoang_mac"],
+      [/(?:hoang_thanh|kinh_do|hoàng cung|hoàng thành)/iu,"kinh_do"],
+      [/(?:_cong_dem_tuyet|biên ải|biên giới|_quan_ai)/iu,"quan_ai"],
+      [/(?:am_mo|co_mo|tàn tích|cổ mộ)/iu,"di_tich"],
+      [/(?:_tong_mon|sư môn|sơn môn)/iu,"tong_mon"]
+    ];
+    const match=context.find(([re])=>re.test(key+" "+title));
+    const byLocation=where.find(t=>VKT_STORY_VIEWS.has(t));
+    const options=VKT_STORY_IMAGES[storyType(row)];
+    return match?.[1]??byLocation??options[Math.floor(skyHash(key+"|tranh-truyen")*options.length)];
+  }
+  function storyMotionOK(){
+    return typeof document!=="undefined"&&typeof Element!=="undefined"&&!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  }
+  function storyFrameSnapshot(panel){
+    if(!storyMotionOK()||!panel?.animate)return null;
+    const r=panel.getBoundingClientRect();
+    if(r.width<5||r.height<5)return null;
+    const clone=panel.cloneNode(true),style=getComputedStyle(panel);
+    clone.removeAttribute("id");clone.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
+    clone.classList.add("vkt-story-exiting");clone.setAttribute("aria-hidden","true");clone.inert=true;
+    Object.assign(clone.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:r.width+"px",
+      height:r.height+"px",maxHeight:"none",maxWidth:"none",overflow:"hidden",boxSizing:"border-box",
+      margin:"0",pointerEvents:"none",transform:"none",zIndex:"2147483000",
+      border:style.border,boxShadow:style.boxShadow,background:style.background,display:style.display});
+    clone.scrollTop=panel.scrollTop;
+    return clone;
+  }
+  function slideStoryFrames(old,next){
+    if(!storyMotionOK())return;
+    const ease="cubic-bezier(.25,.7,.35,1)";
+    if(old){
+      document.body.append(old);
+      const animation=old.animate([{opacity:1,translate:"0 0"},{opacity:0,translate:"0 30px"}],{duration:240,easing:ease,fill:"forwards"});
+      animation.finished.then(()=>old.remove(),()=>old.remove());setTimeout(()=>old.remove(),420);
+    }
+    if(next)next.animate([{opacity:0,translate:"0 27px"},{opacity:1,translate:"0 0"}],{duration:290,delay:55,easing:ease,fill:"backwards"});
+  }
+  function installStoriesEverywhere(tt,mod){
+    let lastSceneKey="",lastIllustration="";
+    const nativeArt=()=>tt.phase==="ready"?tt.state().run?.active:null;
+    const artState=()=>tt.phase==="ready"?tt.state().run:null;
+    const sceneKey=a=>a?.id+"|"+(a?.done?"xong":a?.scene??"bat-dau");
+    const candidatesFor=(row,active)=>{
+      const detail=row.scenes?.[active?.scene]?.text;
+      const selected=sceneForStory(detail?{...row,ten:detail}:row);
+      const language=storyType(row);
+      return [...new Set([selected,...VKT_STORY_IMAGES[language],"dong","di_tich"])];
+    };
+    try{mod.patch("hud/art/assets","sceneBig",orig=>function(id,...args){
+      const active=nativeArt(),row=active&&tt.game?.env?.content?.encounters?.get(active.id);
+      const tagged=typeof id==="string"&&id.startsWith(VKT_STORY_ART_TAG);
+      if(row?.tranh===id&&(tagged||row.kind==="su_kien"||row.kind==="chien_dau")){
+        const key=ascIdentity(artState())+"|"+sceneKey(active);
+        if(lastSceneKey!==key){
+          let next;
+          if(!active.scene&&!active.done&&!tagged)next=orig.call(this,id,...args);
+          else{
+            const all=candidatesFor(row,active);
+            if(tagged&&!active.scene&&!active.done)all.unshift(id.slice(VKT_STORY_ART_TAG.length));
+            const urls=[...new Set(all)].filter(view=>VKT_STORY_VIEWS.has(view)).map(view=>"/img/canh/nen/"+view+".webp");
+            next=urls.find(url=>url!==lastIllustration)??urls[0];
+          }
+          lastSceneKey=key;lastIllustration=next??"";
+        }
+        if(lastIllustration)return lastIllustration;
+      }
+      if(tagged){
+        const view=id.slice(VKT_STORY_ART_TAG.length);
+        if(VKT_STORY_VIEWS.has(view))return "/img/canh/nen/"+view+".webp";
+      }
+      return orig.call(this,id,...args);
+    });}catch(e){mod.log("Minh họa truyện chưa tương thích với bản game này.");}
+
     // Use the already resolved catalog so earlier authored mod patches
     // (terrain, conditions and linked stories) are never overwritten.
     const seen=new WeakMap();
@@ -6844,10 +6939,51 @@ dialog.vkt-ascension-paper::backdrop{background:rgba(249,238,209,.34);backdrop-f
       seen.set(map,map.size);
       for(const [id,row] of map.entries()){
         const next=expandStoryEncounter(row);
-        if(next)map.set(id,next);
+        const story=["su_kien","chien_dau"].includes(row.kind)&&!row.cua_hang&&!row.thu_mua&&
+          (!row.tien_ich||!!next||row.id.includes("gac_cong"));
+        if(next||story&&!row.tranh)map.set(id,{...(next??row),...(story&&!row.tranh?{tranh:VKT_STORY_ART_TAG+sceneForStory(row)}:{})});
       }
     }
-    return ()=>{tt.subscribe(expand);expand();};
+    return ()=>{
+      tt.subscribe(expand);expand();
+      let pending=null,frame=0;
+      document.addEventListener("click",ev=>{
+        if(!storyMotionOK())return;
+        const target=ev.target?.closest?.(".lua-chon-nut button:not([disabled])");
+        const panel=target?.closest(".hud-encounter"),active=nativeArt();
+        if(!panel||!active||active.done)return;
+        const row=tt.game?.env?.content?.encounters?.get(active.id);
+        if(!row?.tranh||!(row.kind==="su_kien"||row.kind==="chien_dau"))return;
+        pending={key:sceneKey(active),old:storyFrameSnapshot(panel),until:performance.now()+1400,panel};
+        setTimeout(()=>{if(pending?.until<=performance.now())pending=null;},1500);
+      },true);
+      const tick=()=>{
+        if(!pending||frame)return;
+        frame=requestAnimationFrame(()=>{
+          frame=0;
+          if(!pending)return;
+          const active=nativeArt();
+          if(!active||pending.until<performance.now()){pending=null;return;}
+          if(sceneKey(active)===pending.key)return;
+          const next=active.done?[...document.querySelectorAll(".hud-man .hud-popup[aria-modal=true]")].at(-1):
+            document.querySelector(".hud-encounter");
+          if(!next||(!active.done&&next===pending.panel&&!next.querySelector(".lua-chon-nut")))return;
+          if(active.done&&!next.querySelector(".vkt-story-ending-art")){
+            const row=tt.game?.env?.content?.encounters?.get(active.id);
+            if(row){
+              const url=candidatesFor(row,active).map(view=>"/img/canh/nen/"+view+".webp").find(x=>x!==lastIllustration);
+              if(url){
+                const a=document.createElement("img");a.className="vkt-story-ending-art";
+                a.alt="";a.src=url;a.style.cssText="width:100%;max-height:145px;object-fit:cover;display:block;border-radius:6px";
+                next.prepend(a);
+              }
+            }
+          }
+          const old=pending.old;pending=null;slideStoryFrames(old,next);
+        });
+      };
+      tt.subscribe(tick);new MutationObserver(tick).observe(document.body,{childList:true,subtree:true});
+    };
   }
 
   const VKT_IMPERIAL_KEY="imperialReignV1", VKT_CROWN_WIN="imperialVictoryV1";
@@ -7179,8 +7315,14 @@ dialog.vkt-ascension-paper::backdrop{background:rgba(249,238,209,.34);backdrop-f
       tell(ctx,def.title+": "+option.outcome+" "+(change>=0?"Quốc thế ổn định hơn.":"Sự việc đã qua, nhưng quốc thế suy giảm."));
       return "khong_tick";
     });
+    const drawnCourt=new WeakMap();
     function render(root){
       const state=tt.state(),r=state.run,w=tt.game.env.world,reign=dataFor(r)[VKT_IMPERIAL_KEY],win=imperialWinner(r,w);
+      const story=reign?.case, previous=drawnCourt.get(root);
+      const key=story?[story.kind,story.opened,story.route,story.stage].join("|"):"";
+      const oldArt=root.querySelector("[data-vkt-court-scene]");
+      const old=previous&&previous!==key?storyFrameSnapshot(oldArt):null;
+      drawnCourt.set(root,key);
       const valid=reign&&playerImperialReign(r,reign.key)&&!r.ketThuc;
       const line=(kind,text)=>{const el=root.ownerDocument.createElement(kind);el.textContent=text;root.append(el);return el;};
       root.replaceChildren();
@@ -7200,9 +7342,20 @@ dialog.vkt-ascension-paper::backdrop{background:rgba(249,238,209,.34);backdrop-f
         if(reign.case){
           const req=COURT_CASES[reign.case.kind];
           if(req){
-            line("h4","Triều vụ: "+req.title);
-            const node=courtTaleNode(reign.case);
-            line("p",(node?.text??req.text)+" Hạn còn "+Math.max(0,reign.case.by-Math.floor(r.nam))+" năm.");
+            const chapter=root.ownerDocument.createElement("section");chapter.dataset.vktCourtScene="true";
+            const heading=root.ownerDocument.createElement("h4");heading.textContent="Triều vụ: "+req.title;
+            const picture=root.ownerDocument.createElement("img");
+            const artByKind={revolt:["kinh_do","thanh","quan_ai"],invasion:["quan_ai","nui","song"],flood:["song","dam","thac"],
+              drought:["dong","thon","linh_mach"],corruption:["thanh","kinh_do","phuong_thi"]};
+            const node=courtTaleNode(story),order=artByKind[story.kind]??artByKind.revolt;
+            const step=node?.step??0, route=story.route??0;
+            const art=order[step===0?0:1+((step-1+route)%2)];
+            picture.src="/img/canh/nen/"+art+".webp";picture.alt="Minh họa: "+req.title;picture.loading="lazy";
+            picture.style.cssText="display:block;width:100%;max-height:160px;object-fit:cover;border-radius:6px";
+            const copy=root.ownerDocument.createElement("p");
+            copy.textContent=(node?.text??req.text)+" Hạn còn "+Math.max(0,story.by-Math.floor(r.nam))+" năm.";
+            chapter.append(heading,picture,copy);root.append(chapter);
+            if(old)slideStoryFrames(old,chapter);
             if(node&&r.viTri===reign.slot){
               const cost=courtCaseCost(reign,req);
               for(const opt of node.options){
@@ -7217,6 +7370,7 @@ dialog.vkt-ascension-paper::backdrop{background:rgba(249,238,209,.34);backdrop-f
         if(r.viTri!==reign.slot){line("p","Về Hoàng cung để thiết triều.");return;}
         button("Hộ bộ: Cứu tế (3k linh thạch)",()=>tt.game.modAction(MOD,ORDER,"relief"));
         button("Công bộ: Tu sửa đê đường (7k linh thạch)",()=>tt.game.modAction(MOD,ORDER,"works"));
+        if(old&&!key)slideStoryFrames(old,null);
         line("h4","Công trình Hoàng triều");
         for(const [id,[name,price]] of Object.entries(COURT_WORKS)){
           const n=courtLevel(reign,id);
@@ -15580,7 +15734,7 @@ _registerSubMod(1, {
       const bonesReady=installBones(tt,mod);
       const mood=installBattleMind(tt,mod);
       installTenfoldVenues(tt,mod);
-      const storyReady=installStoriesEverywhere(tt);
+      const storyReady=installStoriesEverywhere(tt,mod);
       const imperialReady=installImperialCourt(tt,mod);
       const startingEra=installStartingEra(tt,mod);
       const startCultivation=installStartingCultivation(tt,mod);

@@ -4,6 +4,8 @@
 - Mở rộng các nhánh truyện; thêm thương thế, giới hạn hành trình khi hấp hối và đan bí ẩn ở Tử Địa.
 - Phải lên Luyện Khí mới được Tán công. Kiếp không có bản ghi tạo kiếp qua Tam Giới hiện “Chưa xác minh”, không bị phạt chỉ vì thiếu bản ghi.
 - Sửa tỷ lệ đột phá sau Hóa Thần và lỗi khởi động của phần Hoàng thành.
+- Xin làm tạp dịch nhận Dẫn Khí Quyết chỉ cần một lượt chọn. Truyện có ảnh minh họa theo bối cảnh, ưu tiên tranh riêng đã có.
+- Chọn câu trả lời thì cảnh kế tiếp đổi tranh: khung cũ trượt xuống và mờ, khung mới đi lên. Có hỗ trợ chế độ giảm chuyển động.
 
 ## 0.25.89 (bản thử)
 
