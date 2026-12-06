@@ -1,48 +1,23 @@
 {
   "id": "canh_gioi_hau_hoa_than",
   "channel": "community-v1",
-  "version": "0.25.90",
-  "from": "0.25.20",
+  "version": "0.25.91",
+  "from": "0.25.90",
   "files": [
     {
-      "path": "README.md",
-      "size": 58749,
-      "sha256": "9245dc789c95f159e9ba39383235fb2bea177ce5001b3c741f935e556dd60af5"
-    },
-    {
       "path": "main.js",
-      "size": 1064619,
-      "sha256": "fa798b2364cfe39f2a42c6b2db40ab36d985ff40b91bf7f14294b99c7611ae15"
+      "size": 1066457,
+      "sha256": "5d30b8f559152d061ed7e18070b682a2264940648f50bc68923f40f4d2517453"
     },
     {
       "path": "mod.yaml",
       "size": 4263,
-      "sha256": "34b305daf633de4a06d2cae29511ded9bd054d8e3126dd6d5de7735bf2d4564b"
+      "sha256": "a45e4bff42926c9bba81c693a1f534d1265ca555d6903bc1e466f239186122ac"
     },
     {
-      "path": "Cảnh tiến cấp/Kim Đan.mp4",
-      "size": 10573919,
-      "sha256": "c52d66f19f5afa0a868cd652a7691f04c61993a45ee2bbb37195ec772faf2bd7"
-    },
-    {
-      "path": "ui/hoa-do-giam-0.bin",
-      "size": 9776628,
-      "sha256": "28fddeb6f9427f231c1e0b34539705387796693dbe0b9f20b4f4b6d86e21e399"
-    },
-    {
-      "path": "ui/hoa-do-giam-1.bin",
-      "size": 9992632,
-      "sha256": "dc117ab6218e95e34611793c10574087d2e002f507ed29eda90cbbada28862a5"
-    },
-    {
-      "path": "ui/hoa-do-giam-2.bin",
-      "size": 6914332,
-      "sha256": "bbef16f409fb44e6b00564b19847bd67da100972ee376f17be515c70c10d8c3d"
-    },
-    {
-      "path": "ui/hoa-do-giam.json",
-      "size": 36427,
-      "sha256": "947458b3855a661f52e74819ba09b9bbf3e95a662ff6374ce122e11bb40dbf56"
+      "path": "README.md",
+      "size": 59009,
+      "sha256": "0f1415bff1ba2006062b9ca164a34e577a8426b6534bb6a797ab29b8b754645e"
     }
   ]
 }
