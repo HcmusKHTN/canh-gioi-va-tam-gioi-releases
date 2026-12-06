@@ -1,23 +1,28 @@
 {
   "id": "canh_gioi_hau_hoa_than",
   "channel": "community-v1",
-  "version": "0.25.94",
+  "version": "0.25.95",
   "from": "0.25.91",
   "files": [
     {
       "path": "main.js",
-      "size": 781087,
-      "sha256": "5469432de1fed4bb05c50fcf85a3e30b87aad02f68ba6bc2e1d201ff29bc6f4e"
+      "size": 790941,
+      "sha256": "c47f9af16f071f1097bacf3fd11fde00b493c70f9399446f04a679218015fb9c"
     },
     {
       "path": "mod.yaml",
       "size": 4283,
-      "sha256": "69a8d47f4dfe0db02825b6e7ad23519c1139b9267cb7bb69b8e32f46f380a118"
+      "sha256": "086e25677cbd5731fdbc4efdc3e2139071a288a35ffc985104e3a2f8cd6e979f"
     },
     {
       "path": "README.md",
-      "size": 60706,
-      "sha256": "d4269ebe306c83bd0ed3a188778d89c2589ba9285584688bc714ea5587f60503"
+      "size": 61121,
+      "sha256": "ea4d0d0968b325427a44e7418d60456267030dd3c1a27cb20d380ff2949322c6"
+    },
+    {
+      "path": "Cảnh tiến cấp/Gap-Ho-Vuong.mp4",
+      "size": 18881685,
+      "sha256": "6cabaf85572681694303d87862e9ef4f50bfc45467b3f61a4f16bb03b0026096"
     }
   ]
 }
