@@ -1,23 +1,23 @@
 {
   "id": "canh_gioi_hau_hoa_than",
   "channel": "community-v1",
-  "version": "0.25.78",
+  "version": "0.25.90",
   "from": "0.25.20",
   "files": [
     {
       "path": "README.md",
-      "size": 53868,
-      "sha256": "32c0e7bbeaa5bb9c1d2b3c99160de609cd2659dd1fc90378631c4ff7feced3ab"
+      "size": 58749,
+      "sha256": "9245dc789c95f159e9ba39383235fb2bea177ce5001b3c741f935e556dd60af5"
     },
     {
       "path": "main.js",
-      "size": 964767,
-      "sha256": "a81d1922a55c563b265a9b20c8a8a899a20d66e2b99c0ae0d2195367276837b7"
+      "size": 1064619,
+      "sha256": "fa798b2364cfe39f2a42c6b2db40ab36d985ff40b91bf7f14294b99c7611ae15"
     },
     {
       "path": "mod.yaml",
       "size": 4263,
-      "sha256": "84485da28d76a2176b264d2f7f43f649fb165cbc6e6499c73896901e148977a6"
+      "sha256": "34b305daf633de4a06d2cae29511ded9bd054d8e3126dd6d5de7735bf2d4564b"
     },
     {
       "path": "Cảnh tiến cấp/Kim Đan.mp4",
