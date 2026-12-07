@@ -1,23 +1,23 @@
 {
   "id": "canh_gioi_hau_hoa_than",
   "channel": "community-v1",
-  "version": "0.26.01",
+  "version": "0.26.02",
   "from": "0.26.00",
   "files": [
     {
       "path": "main.js",
-      "size": 786160,
-      "sha256": "f09537add70e914434e0515508d5f11bfcb062bc44a1d1c49c343306d727838d"
+      "size": 789937,
+      "sha256": "f868d45bb4ca1f4dfb77651675ff30d30c1b3fee04562168c2de9fc9764e7a54"
     },
     {
       "path": "mod.yaml",
       "size": 4283,
-      "sha256": "1f3f423b494704038e7c88552d98c17fdd6c8db0f66ef4659607e3d82cb47c97"
+      "sha256": "0ef076927f5d991a2005b696c34e4bc0e0f9b0490eeeebb576b21c5f3157b34d"
     },
     {
       "path": "README.md",
-      "size": 64417,
-      "sha256": "3f34d689fc3d6c03ea30c2beef3ebcd8d999c58c228b4f0b985633ffd5ce2b27"
+      "size": 64899,
+      "sha256": "fe89b7606d9b65fac58af06b1bd3728556e564705fe68e4b0e4977de4b72ad40"
     },
     {
       "path": "Cảnh tiến cấp/10-do-kiep-phi-thang-ngang.mp4",
