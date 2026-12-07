@@ -1,23 +1,23 @@
 {
   "id": "canh_gioi_hau_hoa_than",
   "channel": "community-v1",
-  "version": "0.26.02",
+  "version": "0.26.03",
   "from": "0.26.00",
   "files": [
     {
       "path": "main.js",
-      "size": 789937,
-      "sha256": "f868d45bb4ca1f4dfb77651675ff30d30c1b3fee04562168c2de9fc9764e7a54"
+      "size": 793869,
+      "sha256": "9425eff0922a3b626b3b351b11a97f664f11bd721dedf4bb672f880cabea46ac"
     },
     {
       "path": "mod.yaml",
       "size": 4283,
-      "sha256": "0ef076927f5d991a2005b696c34e4bc0e0f9b0490eeeebb576b21c5f3157b34d"
+      "sha256": "dcd46e6f6552cc17301cb71a9f4a459ec0ef1d9406eb2a4b05b95561e5dff2af"
     },
     {
       "path": "README.md",
-      "size": 64899,
-      "sha256": "fe89b7606d9b65fac58af06b1bd3728556e564705fe68e4b0e4977de4b72ad40"
+      "size": 65385,
+      "sha256": "bd297a01307f906ab30ae89c9d48110b37b4b172abd2740be93ed109828f813f"
     },
     {
       "path": "Cảnh tiến cấp/10-do-kiep-phi-thang-ngang.mp4",
@@ -28,6 +28,16 @@
       "path": "Cảnh tiến cấp/10-do-kiep-phi-thang-doc.mp4",
       "size": 4707632,
       "sha256": "f3bc315eeb57f14447c451d957247e7e36aa40933ea9e83834e6b97be71ecf2d"
+    },
+    {
+      "path": "ui/dia-do-10x/nui-may-v1.webp",
+      "size": 914366,
+      "sha256": "9a678537919deb9ccaa019de056e397144aa8b9b1f8361c145e1e2a7a756ceb5"
+    },
+    {
+      "path": "ui/dia-do-10x/nui-may-v1.json",
+      "size": 87925,
+      "sha256": "bfcdd2eaf03938eb787d61bee1c8779cdf1f7cfbc7c9b7e4eb9c110c33731bd3"
     }
   ]
 }
