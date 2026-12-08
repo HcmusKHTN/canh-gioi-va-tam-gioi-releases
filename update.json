@@ -1,68 +1,23 @@
 {
   "id": "canh_gioi_hau_hoa_than",
   "channel": "community-v1",
-  "version": "0.26.04",
-  "from": "0.26.03",
+  "version": "0.26.05",
+  "from": "0.26.04",
   "files": [
     {
-      "path": "README.md",
-      "size": 66042,
-      "sha256": "659474f9403d4b6a5748afca634202495c4ded394db64df610b77ee95fd2bf4c"
-    },
-    {
       "path": "main.js",
-      "size": 886432,
-      "sha256": "0288393f1be2708fca68cf3de1f195cf702a74ee4a1f2bed80ee545b2ea54806"
+      "size": 886678,
+      "sha256": "5edf37c938679ce7a6e355a520b22cccdf4211b4d0ba5af55ad1b78368a92c81"
     },
     {
       "path": "mod.yaml",
       "size": 4283,
-      "sha256": "298f8b0e48998b9f8fcf08aafd597f2960c7a7565b14b026d477db07daa1c8a6"
+      "sha256": "e3c6cce09a7ce573b9ca6f30aedc4cbf73488d56485e68c7435d21ebd90748e8"
     },
     {
-      "path": "ui/royal-trial-capital-icon.webp",
-      "size": 3404,
-      "sha256": "f4b8c9ef5b320c42c95644a5de281a0fd2acbaad7ffcbf1951ded4e78003e7b6"
-    },
-    {
-      "path": "ui/royal-trial-capital.webp",
-      "size": 473046,
-      "sha256": "675978e2d18a48898c8589394ce13b94e7ee449b8ce36a26276c3f24a6783c93"
-    },
-    {
-      "path": "ui/royal-trial-coronation-doc.mp4",
-      "size": 7549136,
-      "sha256": "b2408cd6ec02d4e8df4e1849e09233222ce480cfbc1613ea0eec899d12726002"
-    },
-    {
-      "path": "ui/royal-trial-coronation-ngang.mp4",
-      "size": 7103296,
-      "sha256": "a46e8d75adcb8c4fc23cf9f8b918643cdd532b1879606d344809877ae0ddfc45"
-    },
-    {
-      "path": "ui/royal-trial-dang-co-ngon-lua-v1.jpg",
-      "size": 28748,
-      "sha256": "316900818013bf71c34741bbeb66379c0e77666ca380c716c0e8c7641c9dfbb6"
-    },
-    {
-      "path": "ui/royal-trial-dang-co-ngon-lua-v1.mp4",
-      "size": 2058038,
-      "sha256": "d22e16475001e549d6ffcf8c18341036880406a557eda83721b8917a42077a80"
-    },
-    {
-      "path": "ui/royal-trial-dang-co-than-hong-v1.jpg",
-      "size": 21696,
-      "sha256": "7eca22cce6d241e81108c343766b464e2527971852cbef12ba725c7693b664e7"
-    },
-    {
-      "path": "ui/royal-trial-dang-co-than-hong-v1.mp4",
-      "size": 1458239,
-      "sha256": "adcbb0bb513a09ae3ca1f125d0a99c2225e5f2117c9b1af3092b09e51e877532"
-    },
-    {
-      "path": "ui/royal-trial-hoang-thanh-rung-v1.jpg",
-      "size": 369181,
-      "sha256": "6a5de4e786ab62e84f18bf9a4afe19b6707849d4501f501f00feaf72ca3e3b62"
+      "path": "README.md",
+      "size": 66137,
+      "sha256": "19dd8bb21c6530ed492e0c501d69a76da967ae0f17e0c50d29cec1a348d7c911"
     }
   ]
 }
