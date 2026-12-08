@@ -1,43 +1,68 @@
 {
   "id": "canh_gioi_hau_hoa_than",
   "channel": "community-v1",
-  "version": "0.26.03",
-  "from": "0.26.00",
+  "version": "0.26.04",
+  "from": "0.26.03",
   "files": [
     {
+      "path": "README.md",
+      "size": 66042,
+      "sha256": "659474f9403d4b6a5748afca634202495c4ded394db64df610b77ee95fd2bf4c"
+    },
+    {
       "path": "main.js",
-      "size": 793869,
-      "sha256": "9425eff0922a3b626b3b351b11a97f664f11bd721dedf4bb672f880cabea46ac"
+      "size": 886432,
+      "sha256": "0288393f1be2708fca68cf3de1f195cf702a74ee4a1f2bed80ee545b2ea54806"
     },
     {
       "path": "mod.yaml",
       "size": 4283,
-      "sha256": "dcd46e6f6552cc17301cb71a9f4a459ec0ef1d9406eb2a4b05b95561e5dff2af"
+      "sha256": "298f8b0e48998b9f8fcf08aafd597f2960c7a7565b14b026d477db07daa1c8a6"
     },
     {
-      "path": "README.md",
-      "size": 65385,
-      "sha256": "bd297a01307f906ab30ae89c9d48110b37b4b172abd2740be93ed109828f813f"
+      "path": "ui/royal-trial-capital-icon.webp",
+      "size": 3404,
+      "sha256": "f4b8c9ef5b320c42c95644a5de281a0fd2acbaad7ffcbf1951ded4e78003e7b6"
     },
     {
-      "path": "Cảnh tiến cấp/10-do-kiep-phi-thang-ngang.mp4",
-      "size": 4756543,
-      "sha256": "b64f62702df4090008767627bdcf2b50e6338607fdce217b932c90169ea5aaa7"
+      "path": "ui/royal-trial-capital.webp",
+      "size": 473046,
+      "sha256": "675978e2d18a48898c8589394ce13b94e7ee449b8ce36a26276c3f24a6783c93"
     },
     {
-      "path": "Cảnh tiến cấp/10-do-kiep-phi-thang-doc.mp4",
-      "size": 4707632,
-      "sha256": "f3bc315eeb57f14447c451d957247e7e36aa40933ea9e83834e6b97be71ecf2d"
+      "path": "ui/royal-trial-coronation-doc.mp4",
+      "size": 7549136,
+      "sha256": "b2408cd6ec02d4e8df4e1849e09233222ce480cfbc1613ea0eec899d12726002"
     },
     {
-      "path": "ui/dia-do-10x/nui-may-v1.webp",
-      "size": 914366,
-      "sha256": "9a678537919deb9ccaa019de056e397144aa8b9b1f8361c145e1e2a7a756ceb5"
+      "path": "ui/royal-trial-coronation-ngang.mp4",
+      "size": 7103296,
+      "sha256": "a46e8d75adcb8c4fc23cf9f8b918643cdd532b1879606d344809877ae0ddfc45"
     },
     {
-      "path": "ui/dia-do-10x/nui-may-v1.json",
-      "size": 87925,
-      "sha256": "bfcdd2eaf03938eb787d61bee1c8779cdf1f7cfbc7c9b7e4eb9c110c33731bd3"
+      "path": "ui/royal-trial-dang-co-ngon-lua-v1.jpg",
+      "size": 28748,
+      "sha256": "316900818013bf71c34741bbeb66379c0e77666ca380c716c0e8c7641c9dfbb6"
+    },
+    {
+      "path": "ui/royal-trial-dang-co-ngon-lua-v1.mp4",
+      "size": 2058038,
+      "sha256": "d22e16475001e549d6ffcf8c18341036880406a557eda83721b8917a42077a80"
+    },
+    {
+      "path": "ui/royal-trial-dang-co-than-hong-v1.jpg",
+      "size": 21696,
+      "sha256": "7eca22cce6d241e81108c343766b464e2527971852cbef12ba725c7693b664e7"
+    },
+    {
+      "path": "ui/royal-trial-dang-co-than-hong-v1.mp4",
+      "size": 1458239,
+      "sha256": "adcbb0bb513a09ae3ca1f125d0a99c2225e5f2117c9b1af3092b09e51e877532"
+    },
+    {
+      "path": "ui/royal-trial-hoang-thanh-rung-v1.jpg",
+      "size": 369181,
+      "sha256": "6a5de4e786ab62e84f18bf9a4afe19b6707849d4501f501f00feaf72ca3e3b62"
     }
   ]
 }
