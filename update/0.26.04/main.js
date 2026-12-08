@@ -11334,7 +11334,7 @@ function installTrialScreen({mod,React,ReactDOM,driverContext}) {
 function installRoyalTrial(tt,mod){
   const overlay=globalThis.PNTTRoyalTrial, film=globalThis.PNTTCoronation;
   let cohort;
-  const storage=tt.game?.storage??globalThis.localStorage;
+  const storage=globalThis.localStorage;
   const hadSave=!!ascPeek(tt,storage);
   let screen, opening=false, completed=false, wakeTimer, parked=false;
   let retryAt=0, storageErrors=0, lastTrialRun;
