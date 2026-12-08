@@ -7399,7 +7399,7 @@ dialog.vkt-ascension-paper::backdrop{background:rgba(249,238,209,.34);backdrop-f
       if(!win||playingCoronation||run.preceptor)return;
       const stamp=JSON.stringify([ascIdentity(run),win.key,win.since,win.slot]);
       if(stamp===viewedCoronation){nameThrone();return;}
-      const asset=name=>mod.assetUrl?.("royal-trial-"+name)??"";
+      const asset=name=>mod.assetUrl?.("ui/royal-trial-"+name)??"";
       if(!asset("coronation-ngang.mp4")||!globalThis.PNTTCoronation?.play){nameThrone();return;}
       playingCoronation=true;
       void (async()=>{
@@ -11361,7 +11361,7 @@ function installRoyalTrial(tt,mod){
       }catch{queueRecord();}
     },Math.min(30000,2000*2**retries));
   }
-  const asset=(name)=>mod.assetUrl?.("royal-trial-"+name)??"";
+  const asset=(name)=>mod.assetUrl?.("ui/royal-trial-"+name)??"";
   const moduleOf=key=>tt.core?.[key]??tt.core?.[key.replace(/^core\//,'')]??{};
   function exposed(key,name) {
     const core=moduleOf(key);
